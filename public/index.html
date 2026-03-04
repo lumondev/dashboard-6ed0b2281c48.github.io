@@ -1,124 +1,385 @@
 <!doctype html>
 <html>
-	<head>
-		<meta charset="utf-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
-		/>
-		<title>Ultraviolet | Sophisticated Web Proxy</title>
-		<meta
-			name="description"
-			content="Ultraviolet is a highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers. Unblock sites today!"
-		/>
-		<meta
-			name="keywords"
-			content="proxy, web proxy, ultraviolet, service workers, unblock websites, unblock chromebook, free web proxy, proxy list, proxy sites, un block chromebook, online proxy, proxy server, proxysite, proxy youtube, bypass securly, bypass iboss, bypass lightspeed filter, holy unblocker, chromebooks, titanium network, unblock youtube, youtube proxy, unblocked youtube, youtube unblocked"
-		/>
-		<meta
-			name="theme-color"
-			media="(prefers-color-scheme: dark)"
-			content="#434c5e"
-		/>
-		<meta name="googlebot" content="index, follow, snippet" />
-		<link rel="shortcut icon" content="favicon.ico" />
-		<link rel="stylesheet" href="index.css" />
-		
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+<title>Ultraviolet | Velocity</title>
 
-		<script src="baremux/index.js"></script>
-		<script src="uv/uv.bundle.js"></script>
-		<script src="uv/uv.config.js"></script>
+<link rel="shortcut icon" content="favicon.ico" />
+<link rel="stylesheet" href="index.css" />
 
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "FAQPage",
-				"mainEntity": [
-					{
-						"@type": "Question",
-						"name": "What is Ultraviolet (Web Proxy)?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers and more!"
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "How do I unblock sites using Ultraviolet?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Simply head to an official site featuring Ultraviolet such as Holy Unblocker or Incognito! You can also self-host Ultraviolet on your own web server for maximum privacy."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "What if Ultraviolet is blocked or not working?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Join the Titanium Network Discord at discord.gg/unblock!"
-						}
-					}
-				]
-			}
-		</script>
-	</head>
+<script src="baremux/index.js"></script>
+<script src="uv/uv.bundle.js"></script>
+<script src="uv/uv.config.js"></script>
 
-	<body>
-		<div
-			title="Ultraviolet Logo"
-			class="flex-center logo-wrapper header-center"
-		>
-			<img class="logo" src="uv.png" alt="Ultraviolet" />
-			<h1>Ultraviolet | TN</h1>
-		</div>
-		<div class="flex-center desc left-margin">
-			<p>
-				Ultraviolet is highly sophisticated proxy used for evading internet
-				censorship.
-			</p>
-		</div>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,Segoe UI,sans-serif;
+}
 
-		<form id="uv-form" class="flex-center">
-			<input
-				id="uv-search-engine"
-				value="https://www.google.com/search?q=%s"
-				type="hidden"
-			/>
-			<input id="uv-address" type="text" placeholder="Search the web freely" />
-		</form>
-		<div class="desc left-margin">
-			<p id="uv-error"></p>
-			<pre id="uv-error-code"></pre>
-		</div>
-		<footer>
-			<div>
-				<a
-					title="The TitaniumNetwork GitHub organization"
-					href="https://github.com/titaniumnetwork-dev"
-					>TitaniumNetwork</a
-				>
-				<a title="The TitaniumNetwork Discord" href="https://discord.gg/unblock"
-					>Discord</a
-				>
-				<a
-					title="The TompHTTP GitHub organization"
-					href="https://github.com/tomphttp"
-					>TompHTTP</a
-				>
-				<a
-					title="The official deployment repository for Ultraviolet"
-					href="https://github.com/titaniumnetwork-dev/Ultraviolet-App"
-					>GitHub</a
-				>
-				<a title="License information" href="credits.html">Credits</a>
-			</div>
-			<div>
-				<span>Ultraviolet &copy; TN 2023</span>
-			</div>
-		</footer>
-		<iframe style="display: none" id="uv-frame"></iframe>
-		<script src="register-sw.js"></script>
-		<script src="search.js"></script>
-		<script src="index.js"></script>
-	</body>
+body{
+height:100vh;
+overflow:hidden;
+background:#0b1220;
+color:white;
+}
+
+/* Animated background */
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 20% 30%, rgba(59,130,246,.25), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(168,85,247,.25), transparent 40%);
+animation:float 12s ease-in-out infinite alternate;
+z-index:-1;
+}
+
+@keyframes float{
+0%{transform:scale(1) translateY(0px);}
+100%{transform:scale(1.1) translateY(-20px);}
+}
+
+/* Landing */
+#landing-wrapper{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:opacity .4s ease, transform .4s ease;
+z-index:10;
+}
+
+#landing-wrapper.hidden{
+opacity:0;
+transform:scale(1.03);
+pointer-events:none;
+}
+
+.landing-box{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(25px);
+padding:40px 50px;
+border-radius:20px;
+box-shadow:0 30px 80px rgba(0,0,0,.6);
+text-align:center;
+animation:fadeIn .6s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.landing-box h1{
+font-weight:600;
+margin-bottom:20px;
+letter-spacing:1px;
+}
+
+/* Search */
+#uv-form{
+display:flex;
+gap:10px;
+}
+
+#uv-address{
+flex:1;
+background:rgba(255,255,255,.08);
+border:none;
+padding:12px 16px;
+border-radius:12px;
+color:white;
+outline:none;
+font-size:15px;
+transition:.2s;
+}
+
+/* Browser */
+#browser-wrapper{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+}
+
+/* TAB BAR */
+#tab-bar{
+height:38px;
+display:flex;
+align-items:center;
+gap:6px;
+padding:0 10px;
+background:rgba(20,30,55,.95);
+border-bottom:1px solid rgba(255,255,255,.08);
+overflow-x:auto;
+}
+
+.tab{
+background:rgba(255,255,255,.08);
+padding:5px 12px;
+border-radius:6px;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:6px;
+width:180px;
+max-width:180px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.tab.active{
+background:rgba(255,255,255,.18);
+}
+
+.tab-title{
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+flex:1;
+}
+
+.tab-close{
+font-size:12px;
+opacity:.6;
+cursor:pointer;
+flex-shrink:0;
+}
+
+#add-tab{
+background:rgba(255,255,255,.08);
+border:none;
+color:white;
+padding:5px 10px;
+border-radius:6px;
+cursor:pointer;
+flex-shrink:0;
+}
+
+/* Nav */
+.browser-topbar{
+height:48px;
+background:rgba(20,30,55,.85);
+backdrop-filter:blur(20px);
+display:flex;
+align-items:center;
+padding:0 14px;
+gap:8px;
+border-bottom:1px solid rgba(255,255,255,.08);
+animation:slideDown .4s ease;
+}
+
+.browser-topbar button{
+background:rgba(255,255,255,.08);
+border:none;
+color:white;
+padding:6px 10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+#urlDisplay{
+flex:1;
+background:rgba(255,255,255,.06);
+border:none;
+padding:8px 12px;
+border-radius:10px;
+color:white;
+outline:none;
+}
+
+#uv-frame{
+position:relative;
+flex:1;
+width:100%;
+border:none;
+background:#0b1220;
+opacity:0;
+transition:opacity .4s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div id="landing-wrapper">
+<div class="landing-box">
+<h1>Velocity</h1>
+
+<form id="uv-form">
+<input id="uv-search-engine"
+value="https://www.google.com/search?q=%s"
+type="hidden" />
+<input id="uv-address" type="text" placeholder="Search the web freely"/>
+</form>
+
+<p id="uv-error" style="opacity:.7;margin-top:12px;"></p>
+<pre id="uv-error-code" style="opacity:.5;"></pre>
+</div>
+</div>
+
+<div id="browser-wrapper">
+
+<div id="tab-bar">
+<button id="add-tab">+</button>
+</div>
+
+<div class="browser-topbar">
+<button onclick="historyBack()">←</button>
+<button onclick="historyForward()">→</button>
+<button onclick="reloadFrame()">⟳</button>
+<input id="urlDisplay" placeholder="Current URL">
+</div>
+
+<iframe id="uv-frame"></iframe>
+
+</div>
+
+<script src="register-sw.js"></script>
+<script src="search.js"></script>
+<script src="index.js"></script>
+
+<script>
+const landingWrapper = document.getElementById("landing-wrapper");
+const frame = document.getElementById("uv-frame");
+const tabBar = document.getElementById("tab-bar");
+const addTabBtn = document.getElementById("add-tab");
+
+let tabs = [];
+let activeTab = -1;
+
+function createTab() {
+
+const tab = document.createElement("div");
+tab.className = "tab";
+tab.innerHTML = '<span class="tab-title">DuckDuckGo</span><span class="tab-close">✕</span>';
+
+tabBar.insertBefore(tab, addTabBtn);
+
+const tabData = {
+button: tab,
+titleElement: tab.querySelector(".tab-title"),
+savedUrl: ""
+};
+
+tabs.push(tabData);
+
+tab.onclick = function(){
+switchTab(tabs.indexOf(tabData));
+};
+
+tab.querySelector(".tab-close").onclick = function(e){
+e.stopPropagation();
+closeTab(tabs.indexOf(tabData));
+};
+
+switchTab(tabs.length - 1);
+
+const uvInput = document.getElementById("uv-address");
+uvInput.value = "https://duckduckgo.com";
+document.getElementById("uv-form")
+.dispatchEvent(new Event("submit", { cancelable: true }));
+}
+
+function switchTab(index){
+if(index < 0 || index >= tabs.length) return;
+
+tabs.forEach(t=>t.button.classList.remove("active"));
+
+activeTab = index;
+tabs[index].button.classList.add("active");
+
+if(tabs[index].savedUrl){
+frame.src = tabs[index].savedUrl;
+}
+}
+
+function closeTab(index){
+if(index < 0 || index >= tabs.length) return;
+
+tabs[index].button.remove();
+tabs.splice(index,1);
+
+if(tabs.length){
+switchTab(0);
+}else{
+activeTab = -1;
+}
+}
+
+addTabBtn.onclick = function(){
+createTab();
+};
+
+/* START WITH ONE TAB */
+createTab();
+
+frame.addEventListener("load", function(){
+try{
+if(activeTab !== -1){
+tabs[activeTab].savedUrl = frame.src;
+const title = frame.contentWindow.document.title;
+if(title){
+tabs[activeTab].titleElement.textContent = title;
+}
+}
+}catch(e){}
+});
+
+/* ORIGINAL UV BELOW UNTOUCHED */
+
+document.getElementById("uv-form")
+.addEventListener("submit",()=>{
+setTimeout(()=>{
+landingWrapper.classList.add("hidden");
+frame.style.opacity = "1";
+},150);
+});
+
+frame.addEventListener("load",()=>{
+try{
+let current = frame.contentWindow.location.href;
+if(current.includes(__uv$config.prefix)){
+let decoded = __uv$config.decodeUrl(
+current.split(__uv$config.prefix)[1]
+);
+urlDisplay.value = decoded;
+}
+}catch(e){}
+});
+
+function historyBack(){ frame.contentWindow.history.back(); }
+function historyForward(){ frame.contentWindow.history.forward(); }
+function reloadFrame(){ frame.contentWindow.location.reload(); }
+
+document.getElementById("urlDisplay")
+.addEventListener("keydown", function(e){
+if (e.key === "Enter") {
+
+let value = this.value.trim();
+if (!value) return;
+
+if (!value.startsWith("http://") && !value.startsWith("https://")) {
+value = "https://" + value;
+}
+
+const uvInput = document.getElementById("uv-address");
+uvInput.value = value;
+
+document.getElementById("uv-form")
+.dispatchEvent(new Event("submit", { cancelable: true }));
+
+frame.style.opacity = "1";
+}
+});
+</script>
+
+</body>
 </html>
